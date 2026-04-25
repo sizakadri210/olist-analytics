@@ -266,7 +266,7 @@ with tab2:
         hovertemplate="<b>%{x}</b><br>Revenue: R$%{y:,.0f}<extra></extra>",
     ))
     fig_rev.add_vline(
-        x="Nov-17", line_dash="dash", line_color="#f59e0b", line_width=1.5,
+        x=10, line_dash="dash", line_color="#f59e0b", line_width=1.5,
         annotation_text="Black Friday +42.8%", annotation_position="top right",
         annotation_font_color="#f59e0b",
     )
