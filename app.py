@@ -705,28 +705,26 @@ with tab6:
 
     with col_sc:
         st.markdown(f'<div class="sec">Revenue vs On-Time Delivery</div>', unsafe_allow_html=True)
-        fig_sc = go.Figure()
-        for state, row in state_df.iterrows():
-            r = state_df.iloc[state]
-            fig_sc.add_trace(go.Scatter(
-                x=[r["OnTime"]], y=[r["Revenue"]],
-                mode="markers+text",
-                name=r["State"],
-                text=[r["State"]],
-                textposition="top center",
-                textfont=dict(size=10, color=TEXT_M),
-                marker=dict(
-                    size=r["Orders"]/500+8,
-                    color=ACCENT if r["OnTime"] >= 93
-                          else ACCENT_L if r["OnTime"] >= 90
-                          else TEXT_M if r["OnTime"] >= 85
-                          else TEXT_D,
-                    line=dict(width=1, color=BG_CARD),
-                ),
-                showlegend=False,
-                hovertemplate=f"<b>{r['State']}</b><br>On-Time: {r['OnTime']:.1f}%<br>"
-                              f"Revenue: R${r['Revenue']:,.0f}<extra></extra>",
-            ))
+        sc_colors = [
+            ACCENT if v >= 93 else ACCENT_L if v >= 90 else TEXT_M if v >= 85 else TEXT_D
+            for v in state_df["OnTime"]
+        ]
+        fig_sc = go.Figure(go.Scatter(
+            x=state_df["OnTime"],
+            y=state_df["Revenue"],
+            mode="markers+text",
+            text=state_df["State"],
+            textposition="top center",
+            textfont=dict(size=10, color=TEXT_M),
+            marker=dict(
+                size=[o / 500 + 8 for o in state_df["Orders"]],
+                color=sc_colors,
+                line=dict(width=1, color=BG_CARD),
+            ),
+            showlegend=False,
+            hovertemplate="<b>%{text}</b><br>On-Time: %{x:.1f}%<br>"
+                          "Revenue: R$%{y:,.0f}<extra></extra>",
+        ))
         fig_sc.update_layout(
             xaxis=dict(ticksuffix="%"),
             yaxis=dict(tickprefix="R$", tickformat=",.0f"),
