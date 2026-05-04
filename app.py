@@ -174,6 +174,65 @@ html, body, [class*="css"] {{
     border-radius: 10px; border: 1px solid {BORDER}; overflow: hidden;
 }}
 hr {{ border-color: {BORDER} !important; margin: 14px 0 !important; }}
+
+/* ── Project Summary Cards ── */
+.summary-grid {{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 20px 0 28px 0;
+}}
+.summary-card {{
+    background: linear-gradient(145deg, {BG_CARD}, {BG_CARD2});
+    border: 1px solid {BORDER};
+    border-radius: 12px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}}
+.summary-card:hover {{
+    transform: translateY(-3px);
+    border-color: {BORDER_L};
+    box-shadow: 0 8px 28px rgba(0,0,0,.4);
+}}
+.summary-card::before {{
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, {ACCENT_D}, {ACCENT});
+}}
+.sc-icon {{
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    display: block;
+}}
+.sc-title {{
+    font-size: 0.67rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: {ACCENT};
+    font-weight: 700;
+    margin-bottom: 8px;
+}}
+.sc-body {{
+    font-size: 0.86rem;
+    color: {TEXT_M};
+    line-height: 1.65;
+}}
+.sc-body b {{ color: {TEXT}; font-weight: 600; }}
+.sc-tag {{
+    display: inline-block;
+    background: rgba(255,155,81,.1);
+    border: 1px solid rgba(255,155,81,.25);
+    color: {ACCENT_L};
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin: 2px 2px 0 0;
+}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -319,6 +378,95 @@ st.markdown("""
     <span class="chip chip-m">96,096 Customers</span>
     <span class="chip chip-l">92.1% On-Time Delivery</span>
   </div>
+</div>
+""", unsafe_allow_html=True)
+
+# ─── PROJECT SUMMARY ─────────────────────────────────────────────────────────
+st.markdown(f"""
+<div class="summary-grid">
+
+  <div class="summary-card">
+    <span class="sc-icon">🛒</span>
+    <div class="sc-title">What is this project?</div>
+    <div class="sc-body">
+      An <b>end-to-end e-commerce analytics dashboard</b> built on 100K+ real orders from
+      Olist — Brazil's largest online marketplace aggregator. It covers 6 business dimensions:
+      platform health, revenue growth, customer retention, seller risk, delivery operations,
+      and geographic performance — all in one interactive dashboard.
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <span class="sc-icon">🎯</span>
+    <div class="sc-title">Problem we're solving</div>
+    <div class="sc-body">
+      Olist had <b>no unified view</b> of platform performance. Key questions were unanswered:
+      Is revenue growing sustainably? Are customers returning? Which sellers are critical
+      dependencies? Where is delivery failing? This dashboard answers all 6 questions with
+      data-driven evidence and actionable recommendations.
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <span class="sc-icon">🗄️</span>
+    <div class="sc-title">Dataset used</div>
+    <div class="sc-body">
+      <b>Olist Brazilian E-Commerce Public Dataset</b> (Kaggle)<br><br>
+      <span class="sc-tag">100K+ orders</span>
+      <span class="sc-tag">96K customers</span>
+      <span class="sc-tag">3K sellers</span>
+      <span class="sc-tag">8 relational tables</span>
+      <span class="sc-tag">21 months</span>
+      <span class="sc-tag">27 Brazilian states</span>
+      <br><br>
+      Tables: orders, payments, customers, sellers, products, reviews, geolocation, order items.
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <span class="sc-icon">⚙️</span>
+    <div class="sc-title">Technology stack</div>
+    <div class="sc-body">
+      <span class="sc-tag">PostgreSQL</span>
+      <span class="sc-tag">Power BI</span>
+      <span class="sc-tag">DAX</span>
+      <span class="sc-tag">Power Query</span>
+      <span class="sc-tag">Python</span>
+      <span class="sc-tag">Pandas</span>
+      <span class="sc-tag">Plotly</span>
+      <span class="sc-tag">Streamlit</span>
+      <br><br>
+      Modeled 8 PostgreSQL tables with 20+ SQL queries (CTEs, window functions, joins).
+      Built star-schema Power BI model with 15+ DAX measures. Deployed on Streamlit Cloud.
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <span class="sc-icon">👥</span>
+    <div class="sc-title">Who is this built for?</div>
+    <div class="sc-body">
+      Built for <b>Olist's business and operations leadership</b> — specifically:
+      <br><br>
+      • <b>CEO / GM</b> → Platform revenue health overview<br>
+      • <b>Head of Operations</b> → Delivery failure root-cause<br>
+      • <b>Head of Seller Growth</b> → Concentration risk & churn<br>
+      • <b>Head of Marketing</b> → Customer retention & RFM strategy<br>
+      • <b>Regional Directors</b> → Geographic revenue gaps
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <span class="sc-icon">📈</span>
+    <div class="sc-title">Impact & key findings</div>
+    <div class="sc-body">
+      <b>R$341K</b> churned revenue identified from 2,847 high-value inactive customers<br>
+      <b>43.2%</b> revenue concentrated in top 8% of sellers — CRITICAL risk flagged<br>
+      <b>96%</b> M0→M+1 drop rate revealed one-time buyer problem<br>
+      <b>AM state</b> delivery gap: 21.4 days avg vs 11.2 in SP<br>
+      <b>Nov-17 Black Friday</b> cohort: biggest acquisition, lowest loyalty
+    </div>
+  </div>
+
 </div>
 """, unsafe_allow_html=True)
 
