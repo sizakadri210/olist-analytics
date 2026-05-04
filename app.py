@@ -6,7 +6,7 @@ import numpy as np
 
 st.set_page_config(
     page_title="Olist · E-Commerce Analytics",
-    page_icon="🛒",
+    page_icon=None,
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -369,8 +369,8 @@ delay_df = pd.DataFrame({
 # ─── HEADER ───────────────────────────────────────────────────────────────────
 st.markdown("""
 <div class="dash-header">
-  <div class="header-eyebrow">📊 E-Commerce Analytics · Olist Brazil</div>
-  <div class="header-title">🛒 Olist Platform Analytics Dashboard</div>
+  <div class="header-eyebrow">E-Commerce Analytics · Olist Brazil</div>
+  <div class="header-title">Olist Platform Analytics Dashboard</div>
   <div class="header-sub">Jan 2017 – Sep 2018 · Brazilian E-Commerce · Olist Dataset (Kaggle)</div>
   <div class="chips">
     <span class="chip chip-a">R$16.01M Revenue</span>
@@ -386,7 +386,6 @@ st.markdown(f"""
 <div class="summary-grid">
 
   <div class="summary-card">
-    <span class="sc-icon">🛒</span>
     <div class="sc-title">What is this project?</div>
     <div class="sc-body">
       An <b>end-to-end e-commerce analytics dashboard</b> built on 100K+ real orders from
@@ -397,7 +396,6 @@ st.markdown(f"""
   </div>
 
   <div class="summary-card">
-    <span class="sc-icon">🎯</span>
     <div class="sc-title">Problem we're solving</div>
     <div class="sc-body">
       Olist had <b>no unified view</b> of platform performance. Key questions were unanswered:
@@ -408,7 +406,6 @@ st.markdown(f"""
   </div>
 
   <div class="summary-card">
-    <span class="sc-icon">🗄️</span>
     <div class="sc-title">Dataset used</div>
     <div class="sc-body">
       <b>Olist Brazilian E-Commerce Public Dataset</b> (Kaggle)<br><br>
@@ -424,7 +421,6 @@ st.markdown(f"""
   </div>
 
   <div class="summary-card">
-    <span class="sc-icon">⚙️</span>
     <div class="sc-title">Technology stack</div>
     <div class="sc-body">
       <span class="sc-tag">PostgreSQL</span>
@@ -442,7 +438,6 @@ st.markdown(f"""
   </div>
 
   <div class="summary-card">
-    <span class="sc-icon">👥</span>
     <div class="sc-title">Who is this built for?</div>
     <div class="sc-body">
       Built for <b>Olist's business and operations leadership</b> — specifically:
@@ -456,7 +451,6 @@ st.markdown(f"""
   </div>
 
   <div class="summary-card">
-    <span class="sc-icon">📈</span>
     <div class="sc-title">Impact & key findings</div>
     <div class="sc-body">
       <b>R$341K</b> churned revenue identified from 2,847 high-value inactive customers<br>
@@ -472,8 +466,8 @@ st.markdown(f"""
 
 # ─── TABS ─────────────────────────────────────────────────────────────────────
 tab1,tab2,tab3,tab4,tab5,tab6 = st.tabs([
-    "📊 Overview","📈 Revenue Growth","👥 Customer Retention",
-    "🏪 Seller Risk","🚚 Delivery Ops","🗺️ Geographic",
+    "Overview","Revenue Growth","Customer Retention",
+    "Seller Risk","Delivery Ops","Geographic",
 ])
 
 # ══════════════════════════════════════════════════════════════════════════════
